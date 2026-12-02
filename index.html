@@ -148,6 +148,10 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <button id="btn-guide-toggle" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-medium hover:border-amber-400 transition">
+          使い方
+        </button>
+
         <button id="btn-sound-toggle" class="px-2 py-0.5 rounded border border-emerald-500/60 bg-emerald-500 text-slate-950 font-bold transition shadow-sm" title="クリック時のベース音再生 ON/OFF（音が出ない場合は一度OFF→ONをクリックするとオーディオが有効化されます）">
           🔊 音ON
         </button>
@@ -161,6 +165,33 @@
           <button id="btn-frets-15" class="px-1.5 py-0.5 text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">15F</button>
           <button id="btn-frets-24" class="px-1.5 py-0.5 text-xs font-medium bg-[var(--background)] text-[var(--muted-foreground)]">24F</button>
         </div>
+      </div>
+    </div>
+
+    <!-- Compact Usage Guide Panel (Toggled by 「使い方」 button) -->
+    <div id="usage-guide-panel" class="hidden bg-[var(--background)]/90 border border-amber-500/40 rounded px-2.5 py-2 text-xs leading-relaxed text-[var(--foreground)] flex flex-col gap-1.5">
+      <div class="flex items-center justify-between border-b border-[var(--border)] pb-1">
+        <span class="font-bold text-amber-400">使い方</span>
+        <button id="btn-guide-close" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] px-1">✕ 閉じる</button>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <p>⒈ Key と Scale を曲に合わせます。</p>
+        <p>⒉ 4弦 / 5弦（必要に応じて 15F / 24F・音ON/OFF）を選びます。</p>
+        <p>⒊ 「音名」か「度数」かを選びます。</p>
+        <p>⒋ 「コード / アルペジオ」か「スケール / ライン」かを選びます（詳細は下）。</p>
+        <p>⒌ コード軸は (5)4・3弦ホバーで近い4コードを図形表示します。</p>
+        <p>⒍ ルート音ホバーで1コードに集中、クリックごとに転回形・ON・代理・R抜へ切り替わります。</p>
+        <p>⒎ 下の「総合コード表」はホバーでプレビュー、クリックで固定できます（再クリックで解除）。</p>
+      </div>
+      <div class="border-t border-[var(--border)] pt-1 flex flex-col gap-0.5 text-[var(--muted-foreground)]">
+        <p class="font-semibold text-[var(--foreground)]">【コード / アルペジオの基本形】</p>
+        <p>7th形：4音アルペジオ（M7=平行四辺形 / m7=菱形 / 7=左矢印 / m7b5=右矢印）。</p>
+        <p>Triad：3和音 / Shell：5度抜き3音 / R抜・代理：ルート省略（Rは破線表示）。</p>
+      </div>
+      <div class="border-t border-[var(--border)] pt-1 flex flex-col gap-0.5 text-[var(--muted-foreground)]">
+        <p class="font-semibold text-[var(--foreground)]">【スケール / ライン】</p>
+        <p>材料：「スケール(7音)」「ペンタ(5音)」「コードトーン(下の表連動)」から選びます。</p>
+        <p>表示：4F・5Fはマウス追従、同型ブロックは指板クリックで形切替、7th+テンションは近傍の9/11/13を表示。</p>
       </div>
     </div>
 
@@ -2663,6 +2694,20 @@
     }
     btnStr4.addEventListener('click', () => setStringCount(4));
     btnStr5.addEventListener('click', () => setStringCount(5));
+
+    const btnGuideToggle = document.getElementById('btn-guide-toggle');
+    const btnGuideClose = document.getElementById('btn-guide-close');
+    const guidePanel = document.getElementById('usage-guide-panel');
+    function setGuideOpen(open) {
+      guidePanel.classList.toggle('hidden', !open);
+      btnGuideToggle.className = open
+        ? 'px-2 py-0.5 rounded border border-amber-400 bg-amber-500 text-slate-950 font-bold transition shadow-sm'
+        : 'px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-medium hover:border-amber-400 transition';
+    }
+    btnGuideToggle.addEventListener('click', () => {
+      setGuideOpen(guidePanel.classList.contains('hidden'));
+    });
+    btnGuideClose.addEventListener('click', () => setGuideOpen(false));
 
     const btnSoundToggle = document.getElementById('btn-sound-toggle');
     btnSoundToggle.addEventListener('click', () => {
